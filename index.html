@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinemet Partners | Motion for Transformation</title>
+    <meta name="description" content="Aceleradoras de GTM y excelencia operativa uniendo Business Science y Human Discipline.">
+    <!-- Fonts: Outfit for modern, geometric look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text">Kinemet<span class="text-accent">.</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#metodologia">Metodología</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="network.html" class="text-accent" style="font-weight:700;">Kinemet Network</a></li>
+                <li><a href="#chatbot" class="btn btn-primary" onclick="window.kpChatbot?.toggleChat(event)">Evaluar Proyecto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-container">
+            <div class="hero-content fade-in-up">
+                <div class="badge">Aceleración GTM & Operaciones</div>
+                <h1>Motion for <br><span class="text-accent">Transformation.</span></h1>
+                <p class="hero-subtitle">Convertimos la estrategia en movimiento. Escalamos tus ingresos, optimizamos tus procesos y alineamos a tu equipo usando Business Science y Human Discipline.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="window.kpChatbot?.toggleChat(event, 'Ya')">Agendar Consultoría</button>
+                    <a href="#servicios" class="btn btn-secondary btn-large">Explorar Servicios</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in-up delay-1">
+                <div class="glass-orb"></div>
+                <div class="glass-card mockup-card">
+                    <div class="mockup-header">
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <div class="dot red"></div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-line w-100"></div>
+                        <div class="mockup-line w-75"></div>
+                        <div class="mockup-chart">
+                            <div class="bar h-40"></div>
+                            <div class="bar h-60"></div>
+                            <div class="bar h-80"></div>
+                            <div class="bar h-100 accent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="metodologia" class="section">
+        <div class="container">
+            <div class="section-header text-center fade-in-up">
+                <h2>Nuestra Fórmula</h2>
+                <p>No entregamos presentaciones; implementamos movimiento.</p>
+            </div>
+            <div class="grid-2 methodology-grid">
+                <div class="methodology-card slide-in-left">
+                    <div class="card-icon">🧠</div>
+                    <h3>Business Science</h3>
+                    <p>Diseño de estrategias financieras, optimización de GTM, arquitectura de datos y establecimiento de rutinas operativas (cadencias de negocio).</p>
+                    <ul class="feature-list">
+                        <li>Optimización de embudos</li>
+                        <li>Ingeniería de datos</li>
+                        <li>Modelos comerciales escalables</li>
+                    </ul>
+                </div>
+                <div class="methodology-card slide-in-right">
+                    <div class="card-icon">🤝</div>
+                    <h3>Human Discipline</h3>
+                    <p>Integración cultural, entrenamiento de liderazgo, playbooks de ejecución y desarrollo de capacidades en los equipos que deben generar impacto.</p>
+                    <ul class="feature-list">
+                        <li>Gestión del cambio</li>
+                        <li>Playbooks tácticos</li>
+                        <li>Formación de equipos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="section bg-darker">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Servicios Especializados</h2>
+                <p>Para empresas SaaS y servicios B2B que necesitan crecer más rápido.</p>
+            </div>
+            <div class="grid-3 services-grid">
+                <div class="service-card fade-in-up delay-1">
+                    <div class="service-icon">🚀</div>
+                    <h4>Aceleración GTM</h4>
+                    <p>Diseño de estrategias financieras, optimización de embudos y modelos comerciales escalables para acelerar el crecimiento.</p>
+                </div>
+                <div class="service-card fade-in-up delay-2">
+                    <div class="service-icon">⚙️</div>
+                    <h4>Excelencia Operativa</h4>
+                    <p>Arquitectura de datos estructurada y cadencias de negocio eficientes que transforman la estrategia en resultados tangibles.</p>
+                </div>
+                <div class="service-card fade-in-up delay-3">
+                    <div class="service-icon">👥</div>
+                    <h4>Liderazgo y Cultura</h4>
+                    <p>Alineación cultural, entrenamiento de liderazgo y playbooks tácticos para potenciar la ejecución de tus equipos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="logo-text">Kinemet<span class="text-accent">.</span></p>
+            <p class="copyright">&copy; 2026 Kinemet Partners. Motion for Transformation.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Container -->
+    <div id="kp-chatbot-root"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

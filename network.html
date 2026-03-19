@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Únete a Kinemet Network | Motion for Transformation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        .form-section { max-width: 750px; margin: 0 auto; background: var(--glass-bg); padding: 50px; border-radius: 16px; border: 1px solid var(--glass-border); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+        .form-control { width: 100%; padding: 14px 18px; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); color: white; border-radius: 8px; font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        label { display: block; margin-bottom: 10px; color: var(--text-primary); font-size: 0.95rem; font-weight: 500; }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        .file-input-wrapper { position: relative; overflow: hidden; display: inline-block; cursor: pointer; }
+        .file-input-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+        .file-btn { display: inline-block; padding: 12px 24px; background: rgba(59, 130, 246, 0.1); border: 1px dashed rgba(59, 130, 246, 0.4); border-radius: 8px; font-size: 0.9rem; color: var(--accent); transition: 0.2s; pointer-events: none; font-weight: 600; }
+        .file-input-wrapper:hover .file-btn { background: rgba(59, 130, 246, 0.2); }
+        .file-name { margin-left: 10px; font-size: 0.9rem; color: #10b981; }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .form-group.full-width { grid-column: 1; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar" style="background: rgba(10, 14, 23, 0.95); box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none; color:inherit;"><span class="logo-text">Kinemet<span class="text-accent">.</span></span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#metodologia">Metodología</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="#chatbot" class="btn btn-primary" onclick="window.kpChatbot?.toggleChat(event)">Evaluar Proyecto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="section" style="padding-top: 150px; padding-bottom: 40px; position: relative;">
+        <!-- Dynamic Glow -->
+        <div style="position:absolute; top: -50%; left: 50%; width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%); transform: translateX(-50%); filter: blur(80px); z-index: -1;"></div>
+        
+        <div class="container text-center fade-in-up">
+            <div class="badge">Kinemet Network</div>
+            <h1 style="font-size: 3.5rem;">Únete al Ecosistema de <br><span class="text-accent">Consultores Expertos.</span></h1>
+            <p class="hero-subtitle" style="margin: 0 auto;">Buscamos talento C-Level y expertos tácticos en GTM y Operaciones para colaborar por proyectos. Aporta tu visión técnica en los proyectos que generan movimiento y aceleran el entorno B2B SaaS.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="form-section fade-in-up delay-1">
+                <form id="networkForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" name="nombre" class="form-control" required placeholder="Tu nombre y apellido...">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Profesional</label>
+                            <input type="email" name="email" class="form-control" required placeholder="email@ejemplo.com">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Perfil de LinkedIn <span class="text-accent">*</span></label>
+                            <input type="url" name="linkedin" class="form-control" required placeholder="https://linkedin.com/in/tu-perfil">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>CV o Portfolio (Puedes añadir el enlace o subir un PDF)</label>
+                            <input type="url" name="cvLink" class="form-control" placeholder="Enlace a tu portfolio abierto (Opcional)" style="margin-bottom: 12px;">
+                            
+                            <div class="file-input-wrapper">
+                                <button type="button" class="file-btn">📁 Subir Archivo CV</button>
+                                <input type="file" id="cvFile" accept=".pdf,.doc,.docx" onchange="document.getElementById('fileName').textContent = this.files[0] ? this.files[0].name : ''">
+                            </div>
+                            <span id="fileName" class="file-name"></span>
+                        </div>
+                        
+                        <div class="form-group full-width" style="margin-top: 15px; padding-top: 30px; border-top: 1px solid var(--glass-border);">
+                            <label>1. ¿En qué tipo de proyectos o tecnologías aportas más valor estratégico?</label>
+                            <textarea name="especialidad" class="form-control" required placeholder="Ej: He implementado arquitecturas unificadas en HubSpot y liderado equipos GTM B2B durante 8 años."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>2. ¿Qué problema u obstáculo sabes resolver especialmente bien?</label>
+                            <textarea name="problema" class="form-control" required placeholder="Explícitamente, ¿dónde está tu fortaleza transformadora?"></textarea>
+                        </div>
+                        
+                        <div class="form-group" style="padding-top: 10px;">
+                            <label>3. Tipología de cliente (Opcional)</label>
+                            <input type="text" name="cliente" class="form-control" placeholder="Startups B2B, Pymes industriales...">
+                        </div>
+                        <div class="form-group" style="padding-top: 10px;">
+                            <label>Nivel de Disponibilidad</label>
+                            <select name="disponibilidad" class="form-control" style="appearance: none; cursor: pointer;">
+                                <option value="Alta">Alta (Proyectos Inmediatos)</option>
+                                <option value="Media">Media (Con Pre-Aviso)</option>
+                                <option value="Baja">Baja (Consultoría Exprés)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="formStatus" style="display: none; padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: 500;"></div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 20px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;" id="submitBtn">Aplicar a Kinemet Network</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Chatbot -->
+    <div id="kp-chatbot-root"></div>
+    <script src="app.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="network.js"></script>
+</body>
+</html>
